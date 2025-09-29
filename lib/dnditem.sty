@@ -1,0 +1,241 @@
+\ExplSyntaxOn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Magic items environments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Many definitions are just aliases to the monsters versions, or direct copies with renaming:
+% * monster -> item (internal commands)
+% * Monster -> MagicItem (document commands)
+% * stat -> info
+
+% Info block made to look like the magic items definitions of the books.
+% Copied from the monster block.
+\DeclareTColorBox {DndMagicItemNoBg} { O{} m }
+  {
+    enhanced,
+    frame~hidden,
+    before~skip      = 12pt plus 3pt minus 3pt,
+    boxrule          = 0pt,
+    breakable,
+    parbox           = false,
+    boxsep           = 2pt,
+    toptitle         = 8pt,
+    top              = 0pt,
+    left             = 2pt,
+    right            = 2pt,
+    bottom           = 7pt,
+    sharp~corners,
+    oversize         = 0pt,
+    borderline~north = {3pt} {0pt}   {titlered},
+    borderline~north = {2pt} {0.5pt} {statblockribbon},
+    borderline~south = {3pt} {0pt}   {titlered},
+    borderline~south = {2pt} {0.5pt} {statblockribbon},
+    % colback          = statblockbg,
+    % colbacktitle     = statblockbg,
+    opacityback      = 0,
+    colframe         = titlered,
+    fonttitle        = \DndFontInfoBlockTitle,
+    coltitle         = titlered,
+    fontupper        = \DndFontInfoBlockBody,
+    fontlower        = \DndFontInfoBlockBody,
+    title            = {#2},
+    #1
+  }
+
+% Info block made to look like stat blocks in the PHB.
+\DeclareTColorBox {DndMagicItemBg} { O{} m }
+  {
+    enhanced,
+    frame~hidden,
+    before~skip      = 12pt plus 3pt minus 3pt,
+    boxrule          = 0pt,
+    breakable,
+    parbox           = false,
+    boxsep           = 2pt,
+    toptitle         = 8pt,
+    top              = 0pt,
+    left             = 2pt,
+    right            = 2pt,
+    bottom           = 7pt,
+    sharp~corners,
+    oversize         = 0pt,
+    borderline~north = {3pt} {0pt}   {titlered},
+    borderline~north = {2pt} {0.5pt} {statblockribbon},
+    borderline~south = {3pt} {0pt}   {titlered},
+    borderline~south = {2pt} {0.5pt} {statblockribbon},
+    colback          = statblockbg,
+    colbacktitle     = statblockbg,
+    colframe         = titlered,
+    fonttitle        = \DndFontInfoBlockTitle,
+    coltitle         = titlered,
+    fontupper        = \DndFontInfoBlockBody,
+    fontlower        = \DndFontInfoBlockBody,
+    title            = {#2},
+    #1
+  }
+
+% Alias DndMagicItem to correct background type
+\bool_if:NTF \l__dnd_show_background_bool
+  {
+    \let\DndMagicItem\DndMagicItemBg
+    \let\endDndMagicItem\endDndMagicItemBg
+  }{
+    \let\DndMagicItem\DndMagicItemNoBg
+    \let\endDndMagicItem\endDndMagicItemNoBg
+  }
+
+% Italicized text appearing immediately after item's name
+\NewDocumentCommand {\DndMagicItemCategory} {m}
+  {
+    \hrule height 0.6pt
+    \vspace{5pt}
+    \textit {#1}
+  }
+
+% Fancy DnD 5e info block rule
+\NewDocumentCommand {\DndMagicItemLine} {}
+  {
+    \par \vspace{-2pt} \noindent
+    \begin {tikzpicture}
+      \draw [ rulered, fill = rulered ] ( 0, 0 ) -- ( 0, 0.1 ) -- ( \linewidth, 0.05 );
+    \end {tikzpicture}
+    \par
+  }
+
+% A description variant used to list item attributes.
+\newlist {__dnd_item_attributes} {description} {1}
+\setlist [__dnd_item_attributes]
+  {
+    before   = \color {titlered},
+    font     = \DndFontInfoBlockBody,
+    labelsep = \l__dnd_space_dim,
+    nosep,
+  }
+
+% Only prints the item label if the value was supplied
+\let\__dnd_if_item_attribute\__dnd_if_monster_attribute
+% \cs_new_protected_nopar:Npn \__dnd_if_item_attribute:nn #1#2
+%   {
+%     \tl_if_empty:NF {#1}
+%       { \item [#2] #1 }
+%   }
+
+%% Magic item basics
+\tl_new:N \l__dnd_item_rarity_tl
+
+\keys_define:nn { dnd / item / basics }
+  {
+    % Common info
+    rarity .choice:,
+    rarity / common .code:n       = { \tl_set:Nn \l__dnd_item_rarity_tl {\raritycommonname} },
+    rarity / uncommon .code:n     = { \tl_set:Nn \l__dnd_item_rarity_tl {\rarityuncommonname} },
+    rarity / rare .code:n         = { \tl_set:Nn \l__dnd_item_rarity_tl {\rarityrarename} },
+    rarity / very~rare .code:n    = { \tl_set:Nn \l__dnd_item_rarity_tl {\rarityveryrarename} },
+    rarity / legendary .code:n    = { \tl_set:Nn \l__dnd_item_rarity_tl {\raritylegendaryname} },
+    rarity / artifact .code:n     = { \tl_set:Nn \l__dnd_item_rarity_tl {\rarityartifactname} },
+    weight .tl_set:N              = \l__weight_tl,
+    weight .value_required:n      = true,
+
+    % Weapon
+    dmg .tl_set:N                 = \l__dmg_tl,
+    dmg .value_required:n         = false,
+    dmg-type .tl_set:N            = \l__dmg_type_tl,
+    dmg-type .value_required:n    = false,
+    properties .tl_set:N          = \l__properties_tl,
+    properties .value_required:n  = false,
+  }
+
+\cs_new_protected_nopar:Npn \__dnd_item_basics:
+  {
+      \begin {__dnd_item_attributes}
+        \item [\rarityname]  \l__dnd_item_rarity_tl
+        \item [\weightname]      \l__weight_tl
+        \tl_if_empty:NF {\l__dmg_tl}
+        {
+        \item [\damageinfoname] \l__damage_tl
+        }
+        \tl_if_empty:NF {\l__dmg_type_tl}
+        {
+        \item [\damagetypename] \l__damage_type_tl
+        }
+        \tl_if_empty:NF {\l__properties_tl}
+        {
+        \item [\propertiesname] \l__properties_tl
+        }
+      \end {__dnd_item_attributes}
+  }
+
+\NewDocumentCommand {\DndMagicItemBasics} {o}
+  {
+    \group_begin:
+      \keys_set:nn { dnd / item / basics } {#1}
+      \DndMagicItemLine
+      \__dnd_item_basics:
+      \DndMagicItemLine
+    \group_end:
+  }
+
+% Inline header for item actions - similar to a paragraph
+\NewDocumentCommand {\DndMagicItemAction} {m}
+  { \par \smallskip \noindent \textsl { \textbf {#1.} } }
+
+% Inline header for item sub actions - similar to a subparagraph
+\NewDocumentCommand {\DndMagicItemSubAction} {m}
+  { \par \textsl { \textbf {#1.} } }
+
+% Item subsection header style
+\NewDocumentCommand {\DndMagicItemSection} {m}
+  {
+    \addvspace{6pt plus 2pt minus 2pt} \noindent
+    \group_begin:
+      \DndFontInfoBlockSection #1\nopagebreak[4]
+      % \rule is a horizontal command, so placing it under the title incurs extra
+      % line spacing. Use \hrule (a vertical command) instead.
+      \vspace {2pt}\nopagebreak[4]
+      \hrule height 0.6pt
+    \group_end:
+      \par \vspace{5pt}
+    \noindent \ignorespaces
+  }
+
+% Spellcasting levels
+\newlist {DndMagicItemSpells} {description} {1}
+\setlist [DndMagicItemSpells]
+  {
+    font     = \normalfont \DndFontInfoBlockBody,
+    labelsep = \l__dnd_space_dim,
+    noitemsep,
+    topsep   = 6pt plus 2pt minus 2pt,
+  }
+
+\let\DndMagicItemSpellLevel\DndMonsterSpellLevel
+% \NewDocumentCommand {\DndMonsterSpellLevel} { O{\spellcantripsname} O{\spellatwillname} m }
+%   {
+%     \item
+%       [
+%         \str_case_e:nnF {#1}
+%           {
+%             {1} {\spellfirstlevelname}
+%             {2} {\spellsecondlevelname}
+%             {3} {\spellthirdlevelname}
+%             {4} {\spellfourthlevelname}
+%             {5} {\spellfifthlevelname}
+%             {6} {\spellsixthlevelname}
+%             {7} {\spellseventhlevelname}
+%             {8} {\spelleighthlevelname}
+%             {9} {\spellninthlevelname}
+%           }
+%           {#1}
+%         {~}(
+%         \str_case_e:nnF {#2}
+%           {
+%             {1} {\spelloneslotname}
+%             {2} {\spelltwoslotsname}
+%             {3} {\spellthreeslotsname}
+%             {4} {\spellfourslotsname}
+%           }
+%           {#2}
+%         ) :
+%       ]
+%     \DndEmphSpellString{#3}
+%   }

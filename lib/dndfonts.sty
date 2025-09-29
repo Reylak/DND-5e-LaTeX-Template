@@ -167,7 +167,7 @@
     toc-section-style .initial:n        = \normalsize,
     toc-section-style .value_required:n = true,
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    % Stat blocks
+    % Stat blocks (for monsters)
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Stat block title
     stat-block-title-family .tl_set:N         = \l__dnd_stat_block_title_family_tl,
@@ -190,6 +190,30 @@
     stat-block-section-style .tl_set:N         = \l__dnd_stat_block_section_style_tl,
     stat-block-section-style .initial:n        = \color{titlered} \scshape \large,
     stat-block-section-style .value_required:n = true,
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % Info blocks (for magic items)
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % Info block title
+    info-block-title-family .tl_set:N         = \l__dnd_info_block_title_family_tl,
+    info-block-title-family .initial:n        = \normalfont,
+    info-block-title-family .value_required:n = true,
+    info-block-title-style .tl_set:N         = \l__dnd_info_block_title_style_tl,
+    info-block-title-style .initial:n        = \bfseries \scshape \LARGE,
+    info-block-title-style .value_required:n = true,
+    % Info block body
+    info-block-body-family .tl_set:N         = \l__dnd_info_block_body_family_tl,
+    info-block-body-family .initial:n        = \__dnd_sf_initial_family:,
+    info-block-body-family .value_required:n = true,
+    info-block-body-style .tl_set:N         = \l__dnd_info_block_body_style_tl,
+    info-block-body-style .initial:n        = \small,
+    info-block-body-style .value_required:n = true,
+    % Info block section
+    info-block-section-family .tl_set:N         = \l__dnd_info_block_section_family_tl,
+    info-block-section-family .initial:n        = \sffamily,
+    info-block-section-family .value_required:n = true,
+    info-block-section-style .tl_set:N         = \l__dnd_info_block_section_style_tl,
+    info-block-section-style .initial:n        = \color{titlered} \scshape \large,
+    info-block-section-style .value_required:n = true,
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Miscellaneous
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -292,6 +316,16 @@
 
 \NewDocumentCommand{\DndFontStatBlockSection}{}
   { \l__dnd_stat_block_section_family_tl \l__dnd_stat_block_section_style_tl }
+
+% Info blocks
+\NewDocumentCommand{\DndFontInfoBlockTitle}{}
+  { \l__dnd_info_block_title_family_tl \l__dnd_info_block_title_style_tl }
+
+\NewDocumentCommand{\DndFontInfoBlockBody}{}
+  { \l__dnd_info_block_body_family_tl \l__dnd_info_block_body_style_tl }
+
+\NewDocumentCommand{\DndFontInfoBlockSection}{}
+  { \l__dnd_info_block_section_family_tl \l__dnd_info_block_section_style_tl }
 
 % Miscellaneous
 \NewDocumentCommand{\DndFontFooter}{}
