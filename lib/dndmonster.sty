@@ -537,10 +537,9 @@
   {
     name .tl_set:N         = \l__name_tl,
     name .value_required:n = true,
-    distance .choice:,
     distance .choices:nn =
       { both, melee, ranged }
-      { \tl_set:Nn \l__dnd_attack_distance_tl {\l_keys_choice_tl} },
+      { \tl_set:Ne \l__dnd_attack_distance_tl {\l_keys_choice_tl} },
     distance .initial:n  = both,
     type .choice:,
     type / weapon .code:n = { \tl_set:Nn \l__dnd_attack_type_tl {\weaponname} },
@@ -607,7 +606,7 @@
 
     \begin{DndMonsterAction} {\l__name_tl}~
 
-      \str_case_e:nnF {\l__dnd_attack_distance_tl}
+      \str_case:NnF {\l__dnd_attack_distance_tl}
         {
           { melee }
             {
