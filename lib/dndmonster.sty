@@ -599,6 +599,14 @@
     }
   }
 
+\cs_new_protected:Npn \__dnd_extra:
+  {
+    \tl_if_empty:NF {\l__extra_tl}
+    {
+      , ~ \l__extra_tl
+    }
+  }
+
 \cs_new_protected:Npn \__dnd_monster_attack:
   {
     \__dnd_check_for_key:Nnn \l__name_tl {\DndMonsterAttack} {name}
@@ -632,7 +640,7 @@
 
       % `extra' is any special text that goes after the final damage; do not
       % include the final full stop.
-      \l__extra_tl .
+      \__dnd_extra: .
     \end{DndMonsterAction}
   }
 
