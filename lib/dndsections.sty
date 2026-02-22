@@ -166,10 +166,9 @@
     sub-area-label .value_required:n  = true,
     region .tl_set:N          = \l__dnd_region_tl,
     region .value_required:n  = true,
-    area-num-depth .choice:,
     area-num-depth .choices:nn =
       { 1, 2, 3, 4 }
-      { \tl_set:Nn \l__dnd_area_num_depth_tl {\l_keys_choice_tl} },
+      { \tl_set:Ne \l__dnd_area_num_depth_tl {\l_keys_choice_tl} },
     area-num-depth .initial:n  = 2, % subsection
   }
 
